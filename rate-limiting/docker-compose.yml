@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    command: npm run dev
+    develop:
+      watch:
+        - action: sync
+          path: ./index.js # Your local source code path
+          target: /usr/src/app/index.js # Corresponding path in container
+          initial_sync: true
+        # Optional: if you need to rebuild the image upon specific file changes
+        # - action: rebuild
+        #   path: package.json
