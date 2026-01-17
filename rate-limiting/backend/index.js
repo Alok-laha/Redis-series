@@ -1,7 +1,8 @@
 import express from "express";
-// import dotenv from "dotenv";
+// import { config } from "dotenv";
 import { Pool } from "pg";
-// dotenv.config();
+import { createClient } from "redis";
+// config();
 
 const app = express();
 const port = 3000;
@@ -18,6 +19,24 @@ app.get("/health", async (req, res) => {
   try {
     await pool.query("SELECT 1");
     res.json({ status: "ok", db: "connected" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/", (req, res) => {
+  res.send("Hello World!");
+});
+
+app.get('/redis-healthy', async (req, res) => {
+  try {
+    const client = createClient({
+      url: 'redis://redis:6379'
+    });
+    await client.connect();
+    await client.ping();
+    await client.quit();
+    res.json({ status: 'ok', redis: 'connected' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

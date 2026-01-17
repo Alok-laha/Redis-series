@@ -44,5 +44,12 @@ services:
       - ./backend:/usr/src/app
       - /usr/src/app/node_modules
 
+  redis:
+    image: redis:latest
+    container_name: redis-cache
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
 volumes:
   postgres_data:
